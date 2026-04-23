@@ -2,3 +2,9 @@
 Thumbs.db
 *.crx
 *.pem
+.arts/
+.jlsp/
+.preferences/
+.project-meta/
+src/
+pom.xml
