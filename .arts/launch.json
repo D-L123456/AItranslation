@@ -1,0 +1,22 @@
+{
+	"version": "0.0.1-SNAPSHOT",
+	"project": "java-maven",
+	"id": "java_base_maven_template",
+	"taskConfig": {
+		"version": "0.0.1",
+		"tasks": []
+	},
+	"configurations": [
+		{
+			"type": "javadbg",
+			"name": "Run App",
+			"request": "launch",
+			"skipBuild": false,
+			"mainClass": {
+				"name": "com.example.App",
+				"sourcePath": "${workspaceRoot}/src/main/java/com/example/App.java",
+				"console": "internal"
+			}
+		}
+	]
+}
