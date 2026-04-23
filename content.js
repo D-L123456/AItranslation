@@ -23,36 +23,14 @@ document.addEventListener('keydown', function(event) {
 function translateText(text, pos) {
   showTranslationOverlay('翻译中...', false, pos);
 
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=${encodeURIComponent(text)}`;
-
-  fetch(url)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then(data => {
-      if (data && data[0]) {
-        let translatedText = '';
-        for (let i = 0; i < data[0].length; i++) {
-          if (data[0][i][0]) {
-            translatedText += data[0][i][0];
-          }
-        }
-        if (translatedText) {
-          showTranslationOverlay(translatedText, false, pos);
-        } else {
-          showTranslationOverlay('翻译失败，未获取到结果', true, pos);
-        }
-      } else {
-        showTranslationOverlay('翻译失败，返回数据格式错误', true, pos);
-      }
-    })
-    .catch(error => {
-      console.error('翻译错误:', error);
-      showTranslationOverlay('翻译失败: ' + error.message, true, pos);
-    });
+  chrome.runtime.sendMessage({ type: 'translate', text: text }, function(response) {
+    if (response && response.success) {
+      showTranslationOverlay(response.translatedText, false, pos);
+    } else {
+      const errorMsg = response ? response.error : '未知错误';
+      showTranslationOverlay('翻译失败: ' + errorMsg, true, pos);
+    }
+  });
 }
 
 function showTranslationOverlay(text, isError, pos) {
